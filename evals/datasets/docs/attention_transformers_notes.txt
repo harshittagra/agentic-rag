@@ -1,0 +1,25 @@
+Transformer Architecture Technical Notes (Based on Vaswani et al., 2017)
+
+1. Core Architecture
+The Transformer is a sequence-to-sequence neural network architecture that relies entirely on self-attention mechanisms, dispensing with recurrence (RNNs) and convolutions (CNNs). The original base Transformer uses an encoder-decoder structure with N = 6 identical layers in both the encoder and the decoder.
+
+2. Scaled Dot-Product Attention
+Attention maps a query (Q) and a set of key-value (K, V) pairs to an output. The attention weights are computed as:
+Attention(Q, K, V) = softmax((Q * K^T) / sqrt(d_k)) * V
+The scaling factor 1 / sqrt(d_k) prevents dot products from growing too large in magnitude for large d_k, which would push the softmax function into regions with extremely small gradients.
+
+3. Multi-Head Attention & Model Dimensions
+Instead of performing a single attention function with d_model-dimensional keys, values, and queries, Multi-Head Attention projects them h times with different learned linear projections:
+- Base model: d_model = 512, h = 8 parallel attention heads, d_k = d_v = 64, position-wise feed-forward inner dimension d_ff = 2048, dropout = 0.1, total parameters = 65 million.
+- Big model: d_model = 1024, h = 16 parallel attention heads, d_k = d_v = 64, d_ff = 4096, dropout = 0.3, total parameters = 213 million.
+
+4. Positional Encoding and Optimization
+Because the Transformer contains no recurrence, it injects sequence order information using sinusoidal positional encodings of dimension d_model added to the input embeddings. Training uses the Adam optimizer with beta1 = 0.9, beta2 = 0.98, epsilon = 1e-9, and a learning rate schedule with 4,000 warmup steps.
+
+5. WMT 2014 Machine Translation Benchmark Table
+| Model Variant | EN-DE BLEU | EN-FR BLEU | Training Cost (FLOPs) | Parameters |
+|---|---|---|---|---|
+| Transformer (base) | 27.3 | 38.1 | 3.3e18 | 65M |
+| Transformer (big) | 28.4 | 41.8 | 2.3e19 | 213M |
+| ConvS2S (baseline) | 25.2 | 40.5 | 9.6e18 | N/A |
+

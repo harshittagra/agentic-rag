@@ -1,0 +1,30 @@
+{
+  "items_evaluated": 23,
+  "app_model": "openai/gpt-oss-20b",
+  "judge_model": "groq:openai/gpt-oss-120b",
+  "answerable_metrics": {
+    "count": 12,
+    "faithfulness": 1.0,
+    "answer_relevancy": 1.0,
+    "correctness": 1.0,
+    "completeness": 0.975,
+    "citation_accuracy": 0.6083
+  },
+  "adversarial_metrics": {
+    "count": 5,
+    "correctness": 1.0,
+    "faithfulness": 1.0
+  },
+  "behavior_tests": {
+    "unanswerable_count": 6,
+    "abstention_rate": 1.0,
+    "format_pass_rate": 1.0
+  },
+  "self_reflection_confusion_matrix": {
+    "tp_both_good": 13,
+    "fp_app_good_judge_bad": 1,
+    "tn_both_bad": 9,
+    "fn_app_bad_judge_good": 0,
+    "agreement_accuracy": 0.9565
+  }
+}

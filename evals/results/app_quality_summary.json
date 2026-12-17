@@ -1,0 +1,75 @@
+{
+  "app_model": "openai/gpt-oss-20b",
+  "judge_model": "groq:openai/gpt-oss-120b",
+  "task_success_rate": 0.6,
+  "mean_correctness": 1.0,
+  "mean_helpfulness": 0.8,
+  "mean_tone": 0.45,
+  "consistency_x5": {
+    "runs": 5,
+    "mean_pairwise_cosine_sim": 0.9788,
+    "cosine_sim_variance": 0.000677,
+    "correctness_mean": 1.0,
+    "correctness_variance": 0.0,
+    "unique_routes": [
+      "vectorstore_and_web"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task_simple",
+      "category": "simple_factual",
+      "question": "When did the James Webb Space Telescope launch and on which rocket?",
+      "route": "vectorstore_and_web",
+      "retries": 0,
+      "task_success": true,
+      "correctness": 1.0,
+      "helpfulness": 1.0,
+      "tone": 0.5
+    },
+    {
+      "id": "task_table",
+      "category": "numeric_table",
+      "question": "Which planet in the Solar System table has the highest surface gravity and what is its value?",
+      "route": "vectorstore_and_web",
+      "retries": 0,
+      "task_success": true,
+      "correctness": 1.0,
+      "helpfulness": 1.0,
+      "tone": 0.5
+    },
+    {
+      "id": "task_unanswerable",
+      "category": "unanswerable",
+      "question": "What was the exact total launch cost of JWST in Euros?",
+      "route": "vectorstore_and_web",
+      "retries": 1,
+      "task_success": false,
+      "correctness": 1.0,
+      "helpfulness": 0.2,
+      "tone": 0.3
+    },
+    {
+      "id": "task_multidoc",
+      "category": "multi_document",
+      "question": "Using the JWST and Solar System documents, compare JWST's orbit distance from Earth (1.5 million km) to 1 Astronomical Unit (149.6 million km). Roughly what percentage of 1 AU is JWST's distance from Earth?",
+      "route": "vectorstore_and_web",
+      "retries": 0,
+      "task_success": true,
+      "correctness": 1.0,
+      "helpfulness": 1.0,
+      "tone": 0.5
+    },
+    {
+      "id": "task_multiturn",
+      "category": "multi_turn",
+      "question": "How many known moons does it have, and what is its surface gravity?",
+      "route": "vectorstore_and_web",
+      "retries": 1,
+      "task_success": false,
+      "correctness": 1.0,
+      "helpfulness": null,
+      "tone": null
+    }
+  ]
+}

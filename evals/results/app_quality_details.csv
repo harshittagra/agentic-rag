@@ -1,0 +1,6 @@
+id,category,question,route,retries,task_success,correctness,helpfulness,tone
+task_simple,simple_factual,When did the James Webb Space Telescope launch and on which rocket?,vectorstore_and_web,0,True,1.0,1.0,0.5
+task_table,numeric_table,Which planet in the Solar System table has the highest surface gravity and what is its value?,vectorstore_and_web,0,True,1.0,1.0,0.5
+task_unanswerable,unanswerable,What was the exact total launch cost of JWST in Euros?,vectorstore_and_web,1,False,1.0,0.2,0.3
+task_multidoc,multi_document,"Using the JWST and Solar System documents, compare JWST's orbit distance from Earth (1.5 million km) to 1 Astronomical Unit (149.6 million km). Roughly what percentage of 1 AU is JWST's distance from Earth?",vectorstore_and_web,0,True,1.0,1.0,0.5
+task_multiturn,multi_turn,"How many known moons does it have, and what is its surface gravity?",vectorstore_and_web,1,False,1.0,,

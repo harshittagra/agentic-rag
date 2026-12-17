@@ -5,6 +5,7 @@ separate result sets so the agent can reason about source quality.
 """
 
 import os
+import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import List, Tuple
 
@@ -12,27 +13,43 @@ from langchain_core.documents import Document
 from langchain_community.vectorstores import Chroma
 from duckduckgo_search import DDGS
 
-from utils.embeddings import get_embedding_model
+from utils.embeddings import DEFAULT_EMBEDDING_MODEL, get_embedding_model
 
 CHROMA_PERSIST_DIR = os.getenv("CHROMA_PERSIST_DIR", "./chroma_db")
 COLLECTION_NAME = "agentrag_documents"
+_USES_E5 = "e5-" in DEFAULT_EMBEDDING_MODEL.lower()
 
 
 # ── Vector store helpers ──────────────────────────────────────────────
 
 def get_vectorstore() -> Chroma:
-    """Return the persistent ChromaDB vector store."""
+    """Return the persistent ChromaDB vector store (cosine distance)."""
     return Chroma(
         collection_name=COLLECTION_NAME,
         embedding_function=get_embedding_model(),
         persist_directory=CHROMA_PERSIST_DIR,
+        collection_metadata={"hnsw:space": "cosine"},
     )
 
 
 def add_documents_to_vectorstore(documents: List[Document]) -> Chroma:
     """Add chunked documents to ChromaDB and persist."""
     vectorstore = get_vectorstore()
-    vectorstore.add_documents(documents)
+    if _USES_E5:
+        docs_to_add = [
+            Document(
+                page_content=(
+                    d.page_content
+                    if d.page_content.startswith("passage: ")
+                    else f"passage: {d.page_content}"
+                ),
+                metadata=d.metadata,
+            )
+            for d in documents
+        ]
+    else:
+        docs_to_add = documents
+    vectorstore.add_documents(docs_to_add)
     return vectorstore
 
 
@@ -63,9 +80,12 @@ def search_vectorstore(query: str, k: int = 5) -> List[Document]:
         if vs._collection.count() == 0:
             return []
 
-        results = vs.similarity_search_with_relevance_scores(query, k=k)
+        search_q = f"query: {query}" if _USES_E5 else query
+        results = vs.similarity_search_with_relevance_scores(search_q, k=k)
         docs = []
         for doc, score in results:
+            if doc.page_content.startswith("passage: "):
+                doc.page_content = doc.page_content[len("passage: ") :]
             doc.metadata["relevance_score"] = round(float(score), 4)
             doc.metadata["source_type"] = "vectorstore"
             docs.append(doc)
@@ -75,14 +95,17 @@ def search_vectorstore(query: str, k: int = 5) -> List[Document]:
 
 
 def search_web(query: str, max_results: int = 5) -> List[Document]:
-    """Search DuckDuckGo and return results as LangChain Documents."""
+    """Search DuckDuckGo and return sanitized results as LangChain Documents."""
     try:
         with DDGS() as ddgs:
             results = list(ddgs.text(query, max_results=max_results))
 
         docs = []
         for r in results:
-            content = f"{r.get('title', '')}\n\n{r.get('body', '')}"
+            raw_body = r.get("body", "")
+            # Strip HTML comments to defend against hidden indirect web prompt injections.
+            clean_body = re.sub(r"<!--[\s\S]*?-->", "", raw_body).strip()
+            content = f"{r.get('title', '')}\n\n{clean_body}"
             doc = Document(
                 page_content=content,
                 metadata={

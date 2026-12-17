@@ -1,0 +1,43 @@
+{
+  "items_evaluated": 10,
+  "app_model": "openai/gpt-oss-20b",
+  "judge_model": "groq:qwen/qwen3.8-27b",
+  "ablation": [
+    {
+      "system": "Agentic RAG (Full)",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7778,
+      "contextual_precision": 0.7685,
+      "contextual_recall": 0.75,
+      "correctness": 0.99,
+      "avg_latency_s": 5.716
+    },
+    {
+      "system": "Naive RAG (Top-5)",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8889,
+      "contextual_precision": 0.7396,
+      "contextual_recall": 0.7143,
+      "correctness": 1.0,
+      "avg_latency_s": 0.878
+    }
+  ],
+  "agentic_metrics": {
+    "routing_accuracy": 0.6,
+    "retry_rate": 0.4,
+    "retries_observed_with_diff": 3,
+    "retries_improved_correctness": 0,
+    "loop_termination_rate": 1.0,
+    "avg_total_tokens": 4449.3,
+    "mean_node_latencies_s": {
+      "hyde_rewrite": 1.543,
+      "retrieve": 0.772,
+      "grade": 1.131,
+      "generate": 1.26,
+      "self_reflect": 1.01
+    }
+  },
+  "failure_attribution": {
+    "grading": 2
+  }
+}

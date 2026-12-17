@@ -1,0 +1,35 @@
+{
+  "app_model": "allam-2-7b",
+  "queries_run": 8,
+  "error_rate": 0.0,
+  "rate_limit_rate": 0.0,
+  "e2e_latency": {
+    "p50_s": 23.696,
+    "p95_s": 37.438
+  },
+  "per_node_latency": {
+    "hyde_rewrite": {
+      "p50_s": 0.518,
+      "p95_s": 0.612
+    },
+    "retrieve": {
+      "p50_s": 0.714,
+      "p95_s": 1.305
+    },
+    "grade": {
+      "p50_s": 8.438,
+      "p95_s": 15.557
+    },
+    "generate": {
+      "p50_s": 8.493,
+      "p95_s": 18.698
+    },
+    "self_reflect": {
+      "p50_s": 4.5,
+      "p95_s": 16.189
+    }
+  },
+  "tokens_no_retry_mean": 3053.9,
+  "tokens_with_retry_mean": null,
+  "peak_rss_mb": 637.11
+}

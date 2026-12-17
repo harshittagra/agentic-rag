@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" style="background:#0f172a;font-family:sans-serif">
+<text x="20" y="30" fill="#f8fafc" font-size="16" font-weight="bold">AgentRAG Failure Attribution Breakdown</text>
+<text x="20" y="74" fill="#cbd5e1" font-size="13">retrieval</text>
+<rect x="120" y="58" width="4" height="22" rx="4" fill="#6366f1"/>
+<text x="134" y="74" fill="#f8fafc" font-size="13">0</text>
+<text x="20" y="112" fill="#cbd5e1" font-size="13">grading</text>
+<rect x="120" y="96" width="320" height="22" rx="4" fill="#f59e0b"/>
+<text x="450" y="112" fill="#f8fafc" font-size="13">2</text>
+<text x="20" y="150" fill="#cbd5e1" font-size="13">generation</text>
+<rect x="120" y="134" width="4" height="22" rx="4" fill="#ef4444"/>
+<text x="134" y="150" fill="#f8fafc" font-size="13">0</text>
+<text x="20" y="188" fill="#cbd5e1" font-size="13">reflection</text>
+<rect x="120" y="172" width="4" height="22" rx="4" fill="#10b981"/>
+<text x="134" y="188" fill="#f8fafc" font-size="13">0</text>
+</svg>

@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/query,HTTPError('429 Client Error: Too Many Requests for url: /query'),2,2026-12-03T17:04:24Z,2026-12-03T17:04:24Z

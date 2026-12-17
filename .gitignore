@@ -15,3 +15,7 @@ chroma_db/
 
 # OS files
 .DS_Store
+
+# Eval tool caches
+.deepeval/
+.pytest_cache/

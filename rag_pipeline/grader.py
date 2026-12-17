@@ -16,12 +16,15 @@ BATCH_GRADER_PROMPT = ChatPromptTemplate.from_messages(
         (
             "system",
             "You are a strict document relevance grader. You will be given a user "
-            "question and multiple retrieved documents (numbered). For EACH document, "
-            "decide whether it contains information that is **directly useful** for "
-            "answering the question.\n\n"
+            "question and multiple retrieved documents (numbered).\n\n"
+            "Mark a document \"relevant\" ONLY IF it contains specific facts, numbers, "
+            "or explanations that directly help answer the exact question asked.\n"
+            "Mark a document \"irrelevant\" if it only shares general keywords or topic "
+            "(for example, a JWST mirror document when the question asks for JWST's launch "
+            "cost in Euros, or static docs when the question asks for today's live info).\n\n"
             "Respond with ONLY a comma-separated list of verdicts in order.\n"
             "Each verdict must be exactly \"relevant\" or \"irrelevant\".\n"
-            "Example for 4 documents: relevant,irrelevant,relevant,relevant\n\n"
+            "Example for 4 documents: relevant,irrelevant,relevant,irrelevant\n\n"
             "Do NOT add any explanation, numbering, or extra text.",
         ),
         (

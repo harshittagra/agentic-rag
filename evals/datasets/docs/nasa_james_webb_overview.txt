@@ -1,0 +1,28 @@
+James Webb Space Telescope (JWST) — Public Domain Mission Fact Sheet (NASA/ESA/CSA)
+
+1. Mission Overview
+The James Webb Space Telescope (JWST) is a space telescope designed primarily to conduct infrared astronomy. It was developed by NASA in collaboration with the European Space Agency (ESA) and the Canadian Space Agency (CSA). JWST launched on December 25, 2021, aboard an Ariane 5 rocket from Kourou, French Guiana.
+
+2. Orbit and Thermal Design
+Unlike the Hubble Space Telescope, which orbits Earth at an altitude of about 540 km, JWST orbits the Sun-Earth L2 Lagrange point, approximately 1.5 million kilometers from Earth. To keep its infrared instruments cold enough to detect faint heat signals, JWST uses a five-layer Kapton sunshield the size of a tennis court (21.2 meters by 14.2 meters). The sun-facing side reaches temperatures around 383 K (110 C), while the cold side operates below 50 K (-223 C).
+
+3. Primary Mirror Specifications
+JWST features a 6.5-meter diameter primary mirror composed of 18 hexagonal segments made of gold-coated beryllium. Each segment is 1.32 meters across and weighs approximately 20 kilograms. Together, the 18 segments provide a total collecting area of 25.4 square meters, more than five times Hubble's 4.5 square meter collecting area.
+
+4. Scientific Instruments
+JWST carries four primary science instruments inside the Integrated Science Instrument Module (ISIM):
+- NIRCam (Near-Infrared Camera): Operates from 0.6 to 5.0 micrometers; also serves as the observatory's wavefront sensor.
+- NIRSpec (Near-Infrared Spectrograph): Operates from 0.6 to 5.0 micrometers and can observe up to 100 objects simultaneously using a microshutter array.
+- MIRI (Mid-Infrared Instrument): Operates from 4.9 to 28.8 micrometers and uses a cryocooler to stay at 6.7 K.
+- FGS/NIRISS (Fine Guidance Sensor / Near Infrared Imager and Slitless Spectrograph): Operates from 0.8 to 5.0 micrometers for pointing stability and exoplanet spectroscopy.
+
+5. JWST vs. Hubble Space Telescope Comparison Table
+| Metric | Hubble Space Telescope | James Webb Space Telescope |
+|---|---|---|
+| Launch Date | April 24, 1990 | December 25, 2021 |
+| Primary Mirror Diameter | 2.4 meters | 6.5 meters |
+| Collecting Area | 4.5 sq meters | 25.4 sq meters |
+| Wavelength Range | 0.1 to 2.5 micrometers | 0.6 to 28.8 micrometers |
+| Orbit Distance from Earth | 540 km (LEO) | 1.5 million km (L2) |
+| Launch Mass | 11,110 kg | 6,161.4 kg |
+

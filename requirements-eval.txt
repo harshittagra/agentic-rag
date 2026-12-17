@@ -1,0 +1,7 @@
+deepeval>=2.0.0
+pytest>=8.0.0
+pandas>=2.0.0
+tenacity>=8.2.0
+
+locust>=2.20.0
+psutil>=5.9.0

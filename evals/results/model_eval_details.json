@@ -1,0 +1,105 @@
+{
+  "items_evaluated": 5,
+  "judge_model": "groq:qwen/qwen3.8-27b",
+  "weights": {
+    "grader": {
+      "f1": 0.6,
+      "accuracy": 0.25,
+      "format_ok": 0.15
+    },
+    "rewriter": {
+      "recall_at_5": 0.8,
+      "speed_score": 0.2
+    },
+    "generator": {
+      "faithfulness": 0.35,
+      "answer_relevancy": 0.3,
+      "correctness": 0.35
+    },
+    "reflector": {
+      "agreement": 0.85,
+      "format_ok": 0.15
+    },
+    "overall": {
+      "grader": 0.25,
+      "rewriter": 0.2,
+      "generator": 0.4,
+      "reflector": 0.15
+    }
+  },
+  "recommendations": {
+    "best_grader": "qwen/qwen3.8-27b",
+    "best_rewriter": "allam-2-7b",
+    "best_generator": "qwen/qwen3.8-27b",
+    "best_reflector": "qwen/qwen3.8-27b",
+    "best_overall": "qwen/qwen3.8-27b"
+  },
+  "results": [
+    {
+      "model": "openai/gpt-oss-20b",
+      "grader_accuracy": 0.3333,
+      "grader_precision": 0.3333,
+      "grader_recall": 1.0,
+      "grader_f1": 0.5,
+      "rewriter_recall_at_5": 1.0,
+      "gen_faithfulness": 1.0,
+      "gen_answer_relevancy": 0.9778,
+      "gen_correctness": 0.96,
+      "reflector_agreement": 0.6,
+      "avg_latency_s": 1.039,
+      "tokens_per_s": 117.14,
+      "format_failure_rate": 0.0,
+      "rate_limit_errors": 0,
+      "total_calls": 20,
+      "grader_score": 0.5333,
+      "rewriter_score": 0.9584,
+      "generator_score": 0.9793,
+      "reflector_score": 0.66,
+      "overall_score": 0.8158
+    },
+    {
+      "model": "allam-2-7b",
+      "grader_accuracy": 0.3333,
+      "grader_precision": 0.3333,
+      "grader_recall": 1.0,
+      "grader_f1": 0.5,
+      "rewriter_recall_at_5": 1.0,
+      "gen_faithfulness": 0.8333,
+      "gen_answer_relevancy": 0.9111,
+      "gen_correctness": 0.7,
+      "reflector_agreement": 0.6,
+      "avg_latency_s": 0.266,
+      "tokens_per_s": 222.26,
+      "format_failure_rate": 0.1,
+      "rate_limit_errors": 0,
+      "total_calls": 20,
+      "grader_score": 0.5183,
+      "rewriter_score": 0.9894,
+      "generator_score": 0.81,
+      "reflector_score": 0.645,
+      "overall_score": 0.7482
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "grader_accuracy": 0.3333,
+      "grader_precision": 0.3333,
+      "grader_recall": 1.0,
+      "grader_f1": 0.5,
+      "rewriter_recall_at_5": 1.0,
+      "gen_faithfulness": 1.0,
+      "gen_answer_relevancy": 1.0,
+      "gen_correctness": 0.96,
+      "reflector_agreement": 0.8,
+      "avg_latency_s": 3.134,
+      "tokens_per_s": 11.5,
+      "format_failure_rate": 0.0,
+      "rate_limit_errors": 0,
+      "total_calls": 20,
+      "grader_score": 0.5333,
+      "rewriter_score": 0.8746,
+      "generator_score": 0.986,
+      "reflector_score": 0.83,
+      "overall_score": 0.8272
+    }
+  ]
+}

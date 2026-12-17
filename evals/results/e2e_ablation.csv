@@ -1,0 +1,3 @@
+system,faithfulness,answer_relevancy,contextual_precision,contextual_recall,correctness,avg_latency_s
+Agentic RAG (Full),1.0,0.7778,0.7685,0.75,0.99,5.716
+Naive RAG (Top-5),1.0,0.8889,0.7396,0.7143,1.0,0.878

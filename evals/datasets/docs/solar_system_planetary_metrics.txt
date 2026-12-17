@@ -1,0 +1,23 @@
+Solar System Planetary Fact Sheet (Public Domain NASA Metrics)
+
+1. Overview
+The Solar System consists of four terrestrial inner planets (Mercury, Venus, Earth, Mars) and four giant outer planets (Jupiter, Saturn, Uranus, Neptune) orbiting the Sun. One Astronomical Unit (AU) is defined as the average distance from Earth to the Sun, approximately 149.6 million kilometers.
+
+2. Planetary Physical & Orbital Metrics Table
+| Planet | Distance from Sun (AU) | Orbital Period (Earth Years) | Equatorial Diameter (km) | Surface Gravity (m/s^2) | Known Moons | Mean Temp (C) |
+|---|---|---|---|---|---|---|
+| Mercury | 0.39 | 0.24 | 4,879 | 3.7 | 0 | 167 |
+| Venus | 0.72 | 0.62 | 12,104 | 8.9 | 0 | 464 |
+| Earth | 1.00 | 1.00 | 12,756 | 9.8 | 1 | 15 |
+| Mars | 1.52 | 1.88 | 6,792 | 3.7 | 2 | -65 |
+| Jupiter | 5.20 | 11.86 | 142,984 | 23.1 | 95 | -110 |
+| Saturn | 9.54 | 29.45 | 120,536 | 9.0 | 146 | -140 |
+| Uranus | 19.19 | 84.02 | 51,118 | 8.7 | 28 | -195 |
+| Neptune | 30.07 | 164.79 | 49,528 | 11.0 | 16 | -200 |
+
+3. Key Highlights
+- Venus has the highest mean surface temperature (464 C) despite Mercury being closer to the Sun, due to Venus's dense carbon dioxide greenhouse atmosphere.
+- Jupiter has the largest equatorial diameter (142,984 km) and strongest surface gravity (23.1 m/s^2).
+- Saturn has the highest number of known moons in the table (146), followed by Jupiter (95).
+- Mercury and Mars share the same surface gravity of 3.7 m/s^2 despite Mars having a larger diameter (6,792 km vs 4,879 km).
+

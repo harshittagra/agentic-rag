@@ -62,18 +62,13 @@ def load_document(uploaded_file) -> List[Document]:
 
 def chunk_documents(
     documents: List[Document],
-    chunk_size: int = 500,
-    chunk_overlap: int = 50,
+    chunk_size: int = 800,
+    chunk_overlap: int = 80,
 ) -> List[Document]:
     """Split documents into overlapping chunks for embedding.
 
-    Args:
-        documents: Raw documents to split.
-        chunk_size: Maximum characters per chunk.
-        chunk_overlap: Overlap between consecutive chunks.
-
-    Returns:
-        List of chunked Document objects.
+    Uses 800/80 (proven in Phase 3 evals to keep markdown tables intact) and
+    drops tiny (<40 char) orphan header chunks when multiple chunks exist.
     """
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=chunk_size,
@@ -82,4 +77,6 @@ def chunk_documents(
         length_function=len,
     )
     chunks = splitter.split_documents(documents)
+    if len(chunks) > 1:
+        chunks = [c for c in chunks if len(c.page_content.strip()) >= 40]
     return chunks

@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-02T11:16:34.931884+00:00",
+  "judge_model": "groq:openai/gpt-oss-120b",
+  "openai_api_key_present": false,
+  "telemetry_opt_out": "YES",
+  "smoke_test": {
+    "metric": "FaithfulnessMetric",
+    "threshold": 0.7,
+    "score": 1.0,
+    "success": true,
+    "reason": "The score is 1.00 because there are no contradictions, showing perfect alignment with the retrieval context and excellent faithfulness."
+  },
+  "pipeline_adapter_check": {
+    "ok": false,
+    "error": "Error code: 400 - {'error': {'message': 'The model `llama3-8b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}",
+    "route": null,
+    "retries": null,
+    "retrieved_count": null,
+    "graded_count": null,
+    "node_latencies": null,
+    "tokens": null
+  }
+}

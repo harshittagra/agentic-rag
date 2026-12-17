@@ -54,8 +54,12 @@ class AgentState(TypedDict):
 # LLM factory
 # ══════════════════════════════════════════════════════════════════════
 
-def get_llm() -> BaseChatModel:
-    """Instantiate the LLM using Groq free tier (llama3-8b-8192)."""
+def get_llm(role: str = "generate") -> BaseChatModel:
+    """Instantiate the Groq LLM using hybrid per-role routing.
+
+    - Fast control roles (hyde, grade, reflect) use openai/gpt-oss-20b (~1.0s/call).
+    - Final answer generation uses qwen/qwen3.8-27b (highest quality & injection safety).
+    """
     from langchain_groq import ChatGroq
 
     api_key = os.getenv("GROQ_API_KEY", "")
@@ -63,10 +67,17 @@ def get_llm() -> BaseChatModel:
         raise ValueError(
             "GROQ_API_KEY is not set. Get a free key at https://console.groq.com/keys"
         )
+
+    fast_model = os.getenv("GROQ_FAST_MODEL", "openai/gpt-oss-20b")
+    gen_model = os.getenv("GROQ_GEN_MODEL", "qwen/qwen3.8-27b")
+    model_name = fast_model if role in ("hyde", "grade", "reflect") else gen_model
+
     return ChatGroq(
-        model="llama3-8b-8192",
+        model=model_name,
         api_key=api_key,
         temperature=0,
+        max_retries=3,
+        timeout=30,
     )
 
 
@@ -76,7 +87,7 @@ def get_llm() -> BaseChatModel:
 
 def node_hyde_rewrite(state: AgentState) -> Dict[str, Any]:
     """Node 1 — HyDE query rewriting."""
-    llm = get_llm()
+    llm = get_llm(role="hyde")
     question = state["question"]
     retry = state.get("retry_count", 0)
 
@@ -110,7 +121,7 @@ def node_retrieve(state: AgentState) -> Dict[str, Any]:
 
 def node_grade(state: AgentState) -> Dict[str, Any]:
     """Node 3 — LLM grades each retrieved document."""
-    llm = get_llm()
+    llm = get_llm(role="grade")
     question = state["question"]
 
     all_docs = state.get("vectorstore_docs", []) + state.get("web_docs", [])
@@ -184,7 +195,7 @@ def node_web_search_fallback(state: AgentState) -> Dict[str, Any]:
 
 def node_generate(state: AgentState) -> Dict[str, Any]:
     """Node 5 — Generate an answer from graded documents (with chat history)."""
-    llm = get_llm()
+    llm = get_llm(role="generate")
     question = state["question"]
     chat_history = state.get("chat_history", "")
     docs = state.get("graded_docs", [])
@@ -201,7 +212,7 @@ def node_generate(state: AgentState) -> Dict[str, Any]:
 
 def node_self_reflect(state: AgentState) -> Dict[str, Any]:
     """Node 6 — Self-reflection: does the answer address the question?"""
-    llm = get_llm()
+    llm = get_llm(role="reflect")
     question = state["question"]
     answer = state.get("generation", "")
     retry_count = state.get("retry_count", 0)

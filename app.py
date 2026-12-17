@@ -227,13 +227,22 @@ with st.sidebar:
         if st.button("📥 Process & Index Documents", use_container_width=True):
             with st.spinner("Processing documents..."):
                 total_chunks = 0
+                empty_files = []
                 for f in uploaded_files:
                     docs = load_document(f)
                     chunks = chunk_documents(docs)
+                    if not chunks:
+                        empty_files.append(f.name)
+                        continue
                     add_documents_to_vectorstore(chunks)
                     total_chunks += len(chunks)
                 st.session_state.doc_count = get_document_count()
                 get_cache().clear()  # Invalidate cache on new documents
+            if empty_files:
+                st.warning(
+                    f"⚠️ No extractable text found in: **{', '.join(empty_files)}**. "
+                    "Scanned/image-only PDFs require OCR before uploading."
+                )
             st.success(
                 f"✅ Indexed **{len(uploaded_files)}** file(s) → "
                 f"**{total_chunks}** chunks"

@@ -1,0 +1,23 @@
+Python asyncio Concurrency Reference Notes (Open Python Documentation Summary)
+
+1. Overview
+asyncio is a Python standard library module for writing concurrent code using the async/await syntax. It uses a single-threaded event loop to cooperatively multitask I/O-bound operations such as network requests, database queries, and file streams.
+
+2. Core Building Blocks
+- Coroutine: Defined with `async def`. Calling it returns a coroutine object, which must be awaited or scheduled as a Task.
+- Task: Created via `asyncio.create_task(coro)`. Schedules a coroutine to run concurrently on the event loop.
+- `asyncio.gather(*aws)`: Runs multiple awaitables concurrently and returns a list of results in the original order.
+- `asyncio.to_thread(func, *args)`: Runs a synchronous blocking function in a separate OS thread from the default ThreadPoolExecutor without blocking the event loop.
+- `asyncio.Semaphore(n)`: Limits the number of concurrent coroutines accessing a rate-limited resource (such as an external LLM API) to at most `n` at a time.
+- `asyncio.wait_for(aw, timeout)`: Cancels an awaitable and raises `TimeoutError` if it does not finish within `timeout` seconds.
+
+3. Common Pitfalls
+Calling synchronous blocking I/O (like `time.sleep()` or `requests.get()`) directly inside an `async def` function stalls the entire event loop, preventing other scheduled Tasks from making progress. Use `asyncio.sleep()` or offload blocking calls with `asyncio.to_thread()`.
+
+4. Python Concurrency Primitives Comparison Table
+| Model | Best Workload | Parallel CPU Cores | Shared Memory Overhead | Typical Use Case |
+|---|---|---|---|---|
+| asyncio | High-concurrency I/O | 1 (single thread) | Very low (~few KB/task) | API clients, web servers |
+| threading | Blocking I/O libraries | 1 (limited by GIL) | Low-Medium | Legacy sync SDKs |
+| multiprocessing | CPU-bound computation | Multiple cores | High (IPC/pickling) | Data processing, ML inference |
+

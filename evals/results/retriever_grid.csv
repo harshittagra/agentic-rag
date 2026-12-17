@@ -1,0 +1,11 @@
+config,chunk_size,overlap,k,embedding,hyde,recall_at_k,precision_at_k,hit_rate,mrr,ndcg
+e5_small_800_k5,800,80,5,intfloat/e5-small-v2,False,1.0,0.2684,1.0,0.9605,0.9545
+chunk_800_k5,800,80,5,all-MiniLM-L6-v2,False,1.0,0.2684,1.0,0.9342,0.9436
+hyde_bge_800_k5,800,80,5,BAAI/bge-small-en-v1.5,True,1.0,0.2684,1.0,0.943,0.9409
+e5_small_500_k5,500,50,5,intfloat/e5-small-v2,False,1.0,0.3947,1.0,0.9605,0.9371
+bge_small_800_k5,800,80,5,BAAI/bge-small-en-v1.5,False,1.0,0.2684,1.0,0.9342,0.9363
+hyde_minilm_500_k5,500,50,5,all-MiniLM-L6-v2,True,1.0,0.4105,1.0,0.9474,0.9261
+bge_small_500_k5,500,50,5,BAAI/bge-small-en-v1.5,False,1.0,0.3947,1.0,0.943,0.9216
+chunk_400_k5,400,40,5,all-MiniLM-L6-v2,False,1.0,0.5211,1.0,0.9254,0.9073
+baseline_minilm_500_k5,500,50,5,all-MiniLM-L6-v2,False,1.0,0.4105,1.0,0.9079,0.9036
+topk_3_minilm_500,500,50,3,all-MiniLM-L6-v2,False,0.9474,0.5263,1.0,0.9079,0.9034
